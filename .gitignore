@@ -1,0 +1,26 @@
+# Environment secrets
+.env
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# PyRedisX runtime persistence
+*.aof

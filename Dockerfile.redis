@@ -1,0 +1,15 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY pyredisx ./pyredisx
+
+
+
+EXPOSE 6379
+
+CMD ["python", "-m", "pyredisx.server"]

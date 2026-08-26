@@ -1,0 +1,47 @@
+services:
+
+  pyredisx:
+    build:
+      context: .
+      dockerfile: Dockerfile.redis
+
+    ports:
+      - "6379:6379"
+
+    environment:
+      PYREDISX_HOST: 0.0.0.0
+      PYREDISX_PORT: 6379
+
+    volumes:
+      - ./pyredisx.aof:/app/pyredisx.aof
+
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      REDIS_HOST: pyredisx
+      REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+
+    depends_on:
+      - pyredisx
+
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - api

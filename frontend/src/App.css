@@ -1,0 +1,599 @@
+/* =========================
+   APP / PAGE
+========================= */
+
+body {
+    background: #08111f;
+    color: #f8fafc;
+}
+
+.app {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 30%),
+        #08111f;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 24px 5%;
+
+    border-bottom: 1px solid #1e293b;
+}
+
+.header h1 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.header p {
+    margin: 6px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 15px;
+}
+
+.server-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    background: #0f172a;
+
+    border: 1px solid #243044;
+    border-radius: 999px;
+
+    color: #f8fafc;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+}
+
+.status-dot.online {
+    background: #22c55e;
+
+    box-shadow:
+        0 0 0 4px rgba(34, 197, 94, 0.08),
+        0 0 12px rgba(34, 197, 94, 0.45);
+}
+
+.status-dot.offline {
+    background: #ef4444;
+}
+
+
+/* =========================
+   DASHBOARD CONTAINER
+========================= */
+
+.dashboard {
+    width: min(92%, 1400px);
+
+    margin: 36px auto 60px;
+}
+
+
+/* =========================
+   METRICS
+========================= */
+
+.metrics-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.metric-card {
+    padding: 24px;
+
+    background: linear-gradient(
+        145deg,
+        #111827,
+        #0f172a
+    );
+
+    border: 1px solid #243044;
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.metric-card p {
+    margin: 0 0 12px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+.metric-card h2 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 32px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   PANELS
+========================= */
+
+.panel {
+    margin-top: 24px;
+
+    padding: 26px;
+
+    background: linear-gradient(
+        145deg,
+        #111827,
+        #0f172a
+    );
+
+    border: 1px solid #243044;
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.panel h2 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(37, 99, 235, 0.12),
+            transparent 35%
+        ),
+        #08111f;
+}
+
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 36px;
+
+    background: #111827;
+
+    border: 1px solid #243044;
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35);
+
+    text-align: left;
+}
+
+
+/* PyRedisX heading */
+
+.login-card h1 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+/* Subtitle */
+
+.login-card > p {
+    margin: 8px 0 28px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* Labels */
+
+.login-card label {
+    margin-bottom: 7px;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* Inputs */
+
+.login-card input {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    margin-bottom: 18px;
+
+    background: #0b1220;
+
+    color: #f8fafc;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    outline: none;
+}
+
+
+.login-card input:focus {
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+
+/* Login button */
+
+.login-card button {
+    width: 100%;
+
+    margin-top: 6px;
+
+    padding: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.login-card button:hover {
+    box-shadow:
+        0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+
+/* Login error */
+
+.login-card .error-message {
+    margin: -5px 0 14px;
+
+    color: #f87171;
+
+    font-size: 13px;
+
+    text-align: left;
+}
+
+.panel-description {
+    margin: 6px 0 20px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   KEY EXPLORER
+========================= */
+
+.input-row {
+    display: flex;
+
+    gap: 12px;
+}
+
+.input-row input {
+    flex: 1;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+select {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    background: #0b1220;
+
+    color: #f8fafc;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus,
+select:focus {
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    padding: 12px 18px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 22px rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================
+   COMMAND FORM
+========================= */
+
+.command-form {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr
+        1fr
+        auto;
+
+    gap: 14px;
+
+    align-items: end;
+}
+
+.command-form label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+}
+
+.command-form button {
+    min-width: 110px;
+}
+
+
+/* =========================
+   RESULT / ERROR
+========================= */
+
+.result-box {
+    margin-top: 18px;
+
+    padding: 16px;
+
+    background: #0b1220;
+
+    border: 1px solid #243044;
+    border-radius: 10px;
+}
+
+.result-box span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+.result-box strong {
+    color: #22c55e;
+
+    font-size: 16px;
+}
+
+.error-message {
+    margin-top: 12px;
+
+    color: #f87171;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .metrics-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .command-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 16px;
+
+        padding: 20px 5%;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    .command-form {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        width: 90%;
+    }
+}
+/* =========================
+   HEADER ACTIONS
+========================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logout-button {
+    padding: 10px 16px;
+
+    background: transparent;
+
+    color: #cbd5e1;
+
+    border: 1px solid #334155;
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #1e293b;
+
+    border-color: #475569;
+
+    box-shadow: none;
+
+    transform: none;
+}
+
+
+/* Small screen */
+
+@media (max-width: 650px) {
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+}
