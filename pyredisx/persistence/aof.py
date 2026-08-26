@@ -1,13 +1,14 @@
 from threading import RLock
-
+import os
 
 class AOFManager:
 
-    def __init__(self, filename="pyredisx.aof"):
-        self.filename = filename
-        self._lock = RLock()
-
-
+    def __init__(self, filename=None):
+            self.filename = filename or os.getenv(
+                "AOF_FILE",
+                "pyredisx.aof"
+            )
+            self._lock = RLock()
     def append(self, command_parts: list[str]):
         """
         Append one write command to the AOF file.
